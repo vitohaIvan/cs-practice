@@ -5,3 +5,9 @@ def make_table(rows: int, columns: int) -> list[list[int]]:
     table = arr.reshape(rows, columns)
     return table.tolist()
 
+def rectangle(matrix: list[list[float]], row_start: int, row_stop: int, column_start: int, column_stop: int) -> list[list[float]]:
+    arr = np.asarray(matrix)
+    result = arr[row_start:row_stop, column_start:column_stop]
+    return result.tolist()
+
+
