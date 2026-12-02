@@ -11,19 +11,19 @@ def rectangle(matrix: list[list[float]], row_start: int, row_stop: int, column_s
     return result.tolist()
 
 def replace_rectangle(matrix: list[list[float]], row_start: int, row_stop: int, column_start: int, column_stop: int, value: float) -> list[list[float]]:
-    arr = np.asarray(matrix, dtype = float).copy
+    arr = np.asarray(matrix, dtype = float).copy()
     arr[row_start:row_stop, column_start:column_stop] = value
     return arr.tolist()
 
 def matrix_vector_product(matrix: list[list[float]], vector: list[float]) -> list[float]:
     a = np.asarray(matrix)
     b = np.asarray(vextor)
-    return a@b.tolist()
+    return (a@b).tolist()
 
 def matrix_multiply(left: list[list[float]], right: list[list[float]]) -> list[list[float]]:
     a = np.asarray(left)
     b = np.asarray(right)
-    return a@b.tolist()
+    return (a@b).tolist()
 
 def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
     arr = np.asarray(matrix)
@@ -34,7 +34,7 @@ def solve_system(matrix: list[list[float]], vector: list[float]) -> list[float]:
     a = np.asarray(matrix)
     b = np.asarray(vector)
     result = np.linalg.solve(a,b)
-    return np.round(result,6).tolist
+    return np.round(result,6).tolist()
 
 def tensor_channel_mean(tensor: list) -> list:
     arr = np.asarray(tensor, dtype=float)
