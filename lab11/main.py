@@ -53,4 +53,20 @@ travel_minutes = np.array([
 
 fig, ax = plt.subplots()
 
-ax.hist(travel_minutes, bins=6, edgecolor='black')
+ax.hist(travel_minutes, bins=6, edgecolor='orange',color='lime')
+
+ax.set_title('Время на дорогу до университета')
+ax.set_xlabel('Время, мин')
+ax.set_ylabel('Число студентов')
+
+ax.grid(axis='y')
+
+fig.tight_layout()
+fig.savefig(charts / '03_courses.png')
+plt.close(fig)
+
+#------task4--------
+
+study_hours = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6]
+test_score = [42, 47, 51, 56, 58, 64, 67, 71, 74, 81]
+
