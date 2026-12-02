@@ -17,7 +17,7 @@ def replace_rectangle(matrix: list[list[float]], row_start: int, row_stop: int, 
 
 def matrix_vector_product(matrix: list[list[float]], vector: list[float]) -> list[float]:
     a = np.asarray(matrix)
-    b = np.asarray(vextor)
+    b = np.asarray(vector)
     return (a@b).tolist()
 
 def matrix_multiply(left: list[list[float]], right: list[list[float]]) -> list[list[float]]:
