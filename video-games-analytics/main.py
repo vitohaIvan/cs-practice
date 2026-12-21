@@ -9,6 +9,7 @@ from src.analysis import (
     regional_sales,
     average_international_sales
 )
+from src.numpy_analysis import analyze_sales
 
 def main():
     rows = load_data('data/source.csv')
@@ -33,6 +34,6 @@ def main():
 
     with open('results/answers.txt', 'w', encoding='utf-8') as file:
         file.write(result)
-
+    analyze_sales(rows)
 if __name__ == '__main__':
     main()
