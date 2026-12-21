@@ -52,3 +52,11 @@ def regional_sales(rows: list[dict]) -> dict:
         eu += row['EU_Sales']
     return {'NA': round(na, 2), 'EU': round(eu, 2)}
 
+def average_international_sales(rows: list[dict]) -> float:
+    total = 0.0
+    for row in rows:
+        international = row['EU_Sales'] + row['JP_Sales'] + row['Other_Sales']
+        total += international
+    if len(rows) == 0:
+        return 0.0
+    return round(total / len(rows), 2)
