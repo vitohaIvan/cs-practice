@@ -2,6 +2,7 @@ from src.load_data import load_data
 from src.analysis import total_sales, average_sales
 from src.analysis import sales_by_genre, best_genre
 from src.analysis import sales_by_platform, best_platform
+from src.analysis import sales_by_year, best_year
 
 rows = load_data('data/source.csv')
 
@@ -12,3 +13,5 @@ print('Продажи по жанрам:', sales_by_genre(rows))
 print('Самый продаваемый жанр:', best_genre(rows))
 print('Продажи по платформам:', sales_by_platform(rows))
 print('Самая продаваемая платформа:', best_platform(rows))
+print('Продажи по годам выпуска:', sales_by_year(rows))
+print('Лидирующий год выпуска:', best_year(rows))

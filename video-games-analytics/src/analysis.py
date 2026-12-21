@@ -31,3 +31,16 @@ def best_platform(rows: list[dict]) -> str:
     sales = sales_by_platform(rows)
     return max(sales, key=sales.get)
 
+def sales_by_year(rows: list[dict]) -> dict:
+    sales = {}
+    for row in rows:
+        year = row['Year']
+        if year is None:
+            continue
+        sales[year] = sales.get(year, 0) + row['Global_Sales']
+    return sales
+
+def best_year(rows: list[dict]) -> str:
+    sales = sales_by_year(rows)
+    return max(sales, key=sales.get)
+
