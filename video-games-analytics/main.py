@@ -10,6 +10,7 @@ from src.analysis import (
     average_international_sales
 )
 from src.numpy_analysis import analyze_sales, analyze_regions
+from src.plotting import plot_by_year, plot_by_genre, plot_dist, plot_regional_scatter
 
 def main():
     rows = load_data('data/source.csv')
@@ -37,6 +38,10 @@ def main():
 
     analyze_sales(rows)
     analyze_regions(rows)
+    plot_by_year(rows)
+    plot_by_genre(rows)
+    plot_dist(rows)
+    plot_regional_scatter(rows)
 
 if __name__ == '__main__':
     main()
