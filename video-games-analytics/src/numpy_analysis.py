@@ -13,3 +13,15 @@ def analyze_sales(rows: list[dict]):
     above_average = values[values > values.mean()]
 
     print('Записей с продажами выше среднего:', len(above_average))
+
+def analyze_regions(rows: list[dict]):
+    data = []
+
+    for row in rows:
+        data.append([row['NA_Sales'], row['EU_Sales']])
+
+    table = np.array(data)
+
+    print('Форма таблицы:', table.shape)
+    print('Первые три строки:')
+    print(table[:3, :2])
