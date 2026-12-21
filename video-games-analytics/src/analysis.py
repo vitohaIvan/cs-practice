@@ -1,27 +1,33 @@
 def total_sales(rows: list[dict]) -> float:
     total = 0.0
-
     for row in rows:
         total += row['Global_Sales']
-
     return round(total, 2)
 
 def average_sales(rows: list[dict]) -> float:
     if len(rows) == 0:
         return 0.0
-
     return round(total_sales(rows) / len(rows), 2)
 
 def sales_by_genre(rows: list[dict]) -> dict:
     sales = {}
-
     for row in rows:
         genre = row['Genre']
         sales[genre] = sales.get(genre, 0) + row['Global_Sales']
-
     return sales
 
 def best_genre(rows: list[dict]) -> str:
     sales = sales_by_genre(rows)
-
     return max(sales, key=sales.get)
+
+def sales_by_platform(rows: list[dict]) -> dict:
+    sales = {}
+    for row in rows:
+        platform = row['Platform']
+        sales[platform] = sales.get(platform, 0) + row['Global_Sales']
+    return sales
+
+def best_platform(rows: list[dict]) -> str:
+    sales = sales_by_platform(rows)
+    return max(sales, key=sales.get)
+
