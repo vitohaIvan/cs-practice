@@ -44,3 +44,11 @@ def best_year(rows: list[dict]) -> str:
     sales = sales_by_year(rows)
     return max(sales, key=sales.get)
 
+def regional_sales(rows: list[dict]) -> dict:
+    na = 0.0
+    eu = 0.0
+    for row in rows:
+        na += row['NA_Sales']
+        eu += row['EU_Sales']
+    return {'NA': round(na, 2), 'EU': round(eu, 2)}
+
